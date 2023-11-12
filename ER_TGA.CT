@@ -108403,7 +108403,12 @@ ef.categories = {
 1051570800:
 1050560800:
 1248550800:
-1048570800:]]
+1048570800:]],
+[[
+60360:Limgrave Colosseum
+60350:Caelid Colosseum
+60370:Leyndell Colosseum
+]]
 }
 
 for i,v in ipairs(ef.categories) do
@@ -109168,6 +109173,32 @@ ef.SummoningPoolsThread = false
 </AssemblerScript>
             </CheatEntry>
             <CheatEntry>
+              <ID>1337258903</ID>
+              <Description>"Unlock all Colosseums"</Description>
+              <Color>FF8000</Color>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>{$lua}
+if syntaxcheck then return end
+
+[ENABLE]
+local flagsBase = {
+60360, -- Limgrave
+60350, -- Caelid
+60370, -- Leyndell
+}
+
+local flags = {flagsBase}
+--[[if readByte(readQword("CSDlc")+0x11) == 1 then table.insert(flags, flagsDLC1) end
+if readByte(readQword("CSDlc")+0x12) == 1 then table.insert(flags, flagsDLC2) end]]
+
+ef.batchSetFlags(flags, 1, "ColosseumsThread")
+disableMemrec(memrec, function() return not ef.ColosseumsThread end)
+
+[DISABLE]
+ef.ColosseumsThread = false
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
               <ID>1337258964</ID>
               <Description>"Invasion Regions"</Description>
               <VariableType>Auto Assembler Script</VariableType>
@@ -109860,6 +109891,7 @@ ef.runThread = false
 5:Illusory Walls/Doors/Fog Walls
 6:NPCs
 7:Bosses
+8:Colosseums
 </DropDownList>
                   <ShowAsSigned>0</ShowAsSigned>
                   <VariableType>4 Bytes</VariableType>
